@@ -10,7 +10,7 @@ const constants = {
      * API client module version
      * @constant {string}
      */
-    MODULE_VERSION: '9',
+    MODULE_VERSION: '3.1.10',
     /**
      * Default row ID field name
      * @constant {string}
