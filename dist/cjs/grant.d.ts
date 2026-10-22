@@ -52,6 +52,16 @@ declare class Grant {
      */
     responsibilities?: string[];
     /**
+     * User granted business objects (with CRUD rights)
+     * @member {object}
+     */
+    objects?: object;
+    /**
+     * User granted external objects
+     * @member {array}
+     */
+    extobjects?: string[];
+    /**
      * User home scopes
      * @member {array}
      */
@@ -134,9 +144,21 @@ declare class Grant {
      */
     hasResponsibility(group: string): boolean;
     /**
-     * Has home scope?
-     * @param {string} home Home scope name
-     * @return {boolean} True if user has the specified home scope
+     * Has access to a business object?
+     * @param name Business object name
+     * @returns {boolean} True if user has access to the specified business object
+     */
+    hasObject(name: string): boolean;
+    /**
+     * Has access to an external object?
+     * @param name External object name
+     * @returns {boolean} True if user has access to the specified external object
+     */
+    hasExternalObject(name: string): boolean;
+    /**
+     * Has scope?
+     * @param {string} home Scope name
+     * @return {boolean} True if user has the specified scope
      * @function
      */
     hasScope(home: string): boolean;
