@@ -64,6 +64,18 @@ class Grant {
 	responsibilities?: string[];
 
 	/**
+	 * User granted business objects (with CRUD rights)
+	 * @member {object}
+	 */
+	objects?: object;
+
+	/**
+	 * User granted external objects
+	 * @member {array}
+	 */
+	extobjects?: string[];
+
+	/**
 	 * User home scopes
 	 * @member {array}
 	 */
@@ -177,15 +189,37 @@ class Grant {
 	}
 
 	/**
-	 * Has home scope?
-	 * @param {string} home Home scope name
-	 * @return {boolean} True if user has the specified home scope
+	 * Has access to a business object?
+	 * @param name Business object name
+	 * @returns {boolean} True if user has access to the specified business object
+	 */
+	hasObject(name: string): boolean {
+		if (this.objects)
+			for (const obj in this.objects)
+				if (obj === name)
+					return true;
+		return false;
+	}
+
+	/**
+	 * Has access to an external object?
+	 * @param name External object name
+	 * @returns {boolean} True if user has access to the specified external object
+	 */
+	hasExternalObject(name: string): boolean {
+		return this.extobjects ? this.extobjects.indexOf(name) !== -1 : false;
+	}
+
+	/**
+	 * Has scope?
+	 * @param {string} home Scope name
+	 * @return {boolean} True if user has the specified scope
 	 * @function
 	 */
 	public hasScope(home: string): boolean {
 		if (this.apps)
 			for (const app of this.apps)
-				if (app.home === home)
+				if (app.home === home || app.scope === home) // app.home is for v6-, app.scope is for v7+
 					return true;
 		return false;
 	}
